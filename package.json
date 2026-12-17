@@ -1,0 +1,130 @@
+{
+  "name": "ak-cron-studio",
+  "displayName": "AK Cron Studio — cron explained, checked and previewed",
+  "description": "Reads any cron expression in plain English, checks cron strings inside your files as you type, lists the next runs, and finds every schedule in the workspace. By Eng. Amer Karim.",
+  "version": "0.1.1",
+  "publisher": "amerkarim",
+  "repository": { "type": "git", "url": "https://github.com/amerkarim114-hab/ak-cron-studio" },
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Programming Languages", "Other"],
+  "keywords": ["cron", "crontab", "schedule", "scheduler", "cron expression", "yaml", "devops", "ak"],
+  "icon": "media/ak-icon.png",
+  "homepage": "https://eng-amer-karim.vercel.app/",
+  "bugs": { "url": "https://eng-amer-karim.vercel.app/" },
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "akCron.explain", "title": "Explain a Cron Expression…", "category": "AK Cron" },
+      { "command": "akCron.explainAtCursor", "title": "Explain the Expression at the Cursor", "category": "AK Cron" },
+      { "command": "akCron.explainExpression", "title": "Explain This Expression", "category": "AK Cron" },
+      { "command": "akCron.scanWorkspace", "title": "Find Every Schedule in the Workspace", "category": "AK Cron" },
+      { "command": "akCron.refreshSchedules", "title": "Refresh Schedules", "category": "AK Cron", "icon": "$(refresh)" },
+      { "command": "akCron.explainTreeItem", "title": "Explain", "category": "AK Cron", "icon": "$(book)" },
+      { "command": "akCron.copyShortDescription", "title": "Copy Plain-English Description", "category": "AK Cron" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "akCron",
+          "title": "AK Cron",
+          "icon": "media/ak-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "akCron": [
+        {
+          "id": "akCron.schedules",
+          "name": "Schedules in this workspace",
+          "icon": "media/ak-activity.svg",
+          "contextualTitle": "AK Cron"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "akCron.schedules",
+        "contents": "AK Cron Studio lists every cron expression in this workspace.\n[Find every schedule](command:akCron.scanWorkspace)\n[Explain an expression](command:akCron.explain)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "akCron.refreshSchedules", "when": "view == akCron.schedules", "group": "navigation" },
+        { "command": "akCron.scanWorkspace", "when": "view == akCron.schedules", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "akCron.explainTreeItem", "when": "view == akCron.schedules && viewItem == akCronExpression", "group": "inline" }
+      ],
+      "editor/context": [
+        { "command": "akCron.explainAtCursor", "when": "editorTextFocus", "group": "akCron@1" }
+      ],
+      "commandPalette": [
+        { "command": "akCron.explainTreeItem", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "AK Cron Studio",
+      "properties": {
+        "akCron.timezone": {
+          "type": "string",
+          "enum": ["local", "utc"],
+          "enumDescriptions": ["Use the timezone of this machine", "Show every run in UTC"],
+          "default": "local",
+          "description": "Which timezone the next-run preview uses."
+        },
+        "akCron.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Explain cron expressions when you hover over them."
+        },
+        "akCron.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check cron expressions inside files and mark the ones that are wrong."
+        },
+        "akCron.diagnostics.languages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["yaml", "json", "jsonc", "toml", "ini", "properties", "dotenv", "plaintext", "shellscript", "dockerfile", "dockercompose", "bat", "markdown", "xml"],
+          "description": "File languages where cron expressions are checked. Files named like crontab are always checked."
+        },
+        "akCron.scan.include": {
+          "type": "string",
+          "default": "**/*.{yml,yaml,json,jsonc,toml,ini,env,txt,sh,conf,cron,properties,service,dockerfile}",
+          "description": "Which files the workspace schedule scan reads."
+        },
+        "akCron.scan.exclude": {
+          "type": "string",
+          "default": "**/{node_modules,.git,out,dist,build,.next,coverage,target,.venv,venv,vendor}/**",
+          "description": "Folders the workspace scan skips."
+        },
+        "akCron.scan.maxFiles": {
+          "type": "number",
+          "default": 400,
+          "description": "Stop scanning after this many files."
+        },
+        "akCron.scan.maxResults": {
+          "type": "number",
+          "default": 300,
+          "description": "Stop after this many expressions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "test:unit": "npm run compile && node --test out/test/unit/",
+    "test:integration": "npm run compile && xvfb-run -a code --no-sandbox --disable-gpu --user-data-dir=/tmp/ak-ud --extensions-dir=/tmp/ak-ext --extensionDevelopmentPath=$PWD --extensionTestsPath=$PWD/out/test/suite/index.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.3"
+  }
+}
