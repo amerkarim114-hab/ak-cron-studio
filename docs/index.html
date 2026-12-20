@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AK Cron Studio &mdash; Eng. Amer Karim</title>
+<meta name="description" content="Cron expressions, read and checked where you write them.">
+<style>
+:root{--ink:#111827;--muted:#5b6472;--line:#e6e9f0;--bg:#fbfcfe;--accent:#1f5eff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:17px}
+header nav a{margin-inline-start:18px;color:var(--muted);text-decoration:none;font-size:14px}
+header nav a:hover{color:var(--accent)}
+main{max-width:780px;margin:0 auto;padding:52px 24px 64px}
+h1{font-size:34px;line-height:1.2;margin:0 0 14px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 26px}
+pre{background:#0f172a;color:#e7eef8;padding:13px 16px;border-radius:10px;overflow-x:auto;font-size:14px;direction:ltr;text-align:left}
+h2{font-size:19px;margin:38px 0 10px}
+ul{padding-inline-start:20px;margin:0}
+li{margin:7px 0}
+figure{margin:30px 0 0}
+figure img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+.cmds{columns:2;column-gap:32px}
+.cards a{display:block;padding:14px 16px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink)}
+.cards a:hover{border-color:var(--accent)}
+.cards b{display:block;font-size:16px}
+.cards span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:600px){.cmds{columns:1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://eng-amer-karim.vercel.app/">Eng. Amer Karim</a>
+<nav><a href="https://github.com/amerkarim114-hab/ak-cron-studio">Source</a><a href="https://eng-amer-karim.vercel.app/">Projects</a></nav></header>
+<main>
+<h1>AK Cron Studio</h1>
+<p class="lead">Cron expressions, read and checked where you write them.</p>
+<pre><code>ext install amerkarim.ak-cron-studio</code></pre>
+<figure><img src="hover.png" alt="Hovering an expression."><figcaption>Hovering an expression.</figcaption></figure>
+<figure><img src="panel.png" alt="The explain panel."><figcaption>The explain panel.</figcaption></figure>
+<h2>What it does</h2>
+<ul>
+<li>Put the cursor on a cron expression and read the schedule in one sentence, with a field-by-field table and the next three runs.</li>
+<li>A field out of range is underlined with the reason, so a wrong schedule is caught before it ships.</li>
+<li>The explain panel takes a common schedule or one you type, and lists the next ten runs.</li>
+<li>A side bar lists every cron expression in the workspace, grouped by file.</li>
+</ul>
+<h2>Commands</h2>
+<ul class="cmds">
+<li>Explain schedule</li>
+<li>Validate workspace</li>
+<li>Copy next runs</li>
+<li>Insert expression</li>
+</ul>
+</main>
+<footer>Built by <a href="https://eng-amer-karim.vercel.app/">Eng. Amer Karim</a> &middot; Senior 2027 &middot; One Day or Day One</footer>
+</body>
+</html>
